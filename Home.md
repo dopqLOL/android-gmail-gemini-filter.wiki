@@ -32,25 +32,25 @@
 
 ```mermaid
 graph TD
-    A[ユーザー操作] --> B(MainActivity);
-    B --> C{AppNavigation};
-    C --> D1[LoginScreen];
-    C --> D2[MailListScreen];
-    C --> D3[MailDetailScreen];
+    A["ユーザー操作"] --> B(MainActivity)
+    B --> C{AppNavigation}
+    C --> D1[LoginScreen]
+    C --> D2[MailListScreen]
+    C --> D3[MailDetailScreen]
 
-    D1 --> E1(LoginViewModel);
-    D2 --> E2(MailListViewModel);
-    D3 --> E3(MailDetailViewModel);
+    D1 --> E1(LoginViewModel)
+    D2 --> E2(MailListViewModel)
+    D3 --> E3(MailDetailViewModel)
 
-    E1 --> F{MailRepository};
-    E2 --> F;
-    E3 --> F;
+    E1 --> F{MailRepository}
+    E2 --> F
+    E3 --> F
 
-    F --> G[MockMailRepositoryImpl];
-    G --> H1[MailItem データ];
-    G --> H2[MailDetail データ];
+    F --> G[MockMailRepositoryImpl]
+    G --> H1["MailItem データ"]
+    G --> H2["MailDetail データ"]
 
-    subgraph UI層 (画面と操作)
+    subgraph "UI層 (画面と操作)"
         B
         C
         D1
@@ -58,29 +58,29 @@ graph TD
         D3
     end
 
-    subgraph ViewModel層 (画面の裏方処理)
+    subgraph "ViewModel層 (画面の裏方処理)"
         E1
         E2
         E3
     end
 
-    subgraph データ層 (情報の管理と提供)
+    subgraph "データ層 (情報の管理と提供)"
         F
         G
         H1
         H2
     end
 
-    style B fill:#f9f,stroke:#333,stroke-width:2px;
-    style C fill:#ccf,stroke:#333,stroke-width:2px;
-    style D1 fill:#lightgrey,stroke:#333;
-    style D2 fill:#lightgrey,stroke:#333;
-    style D3 fill:#lightgrey,stroke:#333;
-    style E1 fill:#lightblue,stroke:#333;
-    style E2 fill:#lightblue,stroke:#333;
-    style E3 fill:#lightblue,stroke:#333;
-    style F fill:#orange,stroke:#333,stroke-width:2px;
-    style G fill:#yellow,stroke:#333;
+    style B fill:#f9f,stroke:#333,stroke-width:2px
+    style C fill:#ccf,stroke:#333,stroke-width:2px
+    style D1 fill:#lightgrey,stroke:#333
+    style D2 fill:#lightgrey,stroke:#333
+    style D3 fill:#lightgrey,stroke:#333
+    style E1 fill:#lightblue,stroke:#333
+    style E2 fill:#lightblue,stroke:#333
+    style E3 fill:#lightblue,stroke:#333
+    style F fill:#orange,stroke:#333,stroke-width:2px
+    style G fill:#yellow,stroke:#333
 ```
 
 **図の説明:**
