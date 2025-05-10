@@ -71,16 +71,25 @@ graph TD
         H2
     end
 
-    style B fill:#f9f,stroke:#333,stroke-width:2px
-    style C fill:#ccf,stroke:#333,stroke-width:2px
-    style D1 fill:#lightgrey,stroke:#333
-    style D2 fill:#lightgrey,stroke:#333
-    style D3 fill:#lightgrey,stroke:#333
-    style E1 fill:#lightblue,stroke:#333
-    style E2 fill:#lightblue,stroke:#333
-    style E3 fill:#lightblue,stroke:#333
-    style F fill:#orange,stroke:#333,stroke-width:2px
-    style G fill:#yellow,stroke:#333
+    %% スタイル定義
+    classDef mainActivity fill:#2c3e50,stroke:#34495e,color:#ecf0f1,stroke-width:1px
+    classDef navigation fill:#3498db,stroke:#2980b9,color:white,stroke-width:1px
+    classDef screen fill:#95a5a6,stroke:#7f8c8d,color:#2c3e50,stroke-width:1px
+    classDef viewModel fill:#1abc9c,stroke:#16a085,color:white,stroke-width:1px
+    classDef repository fill:#e67e22,stroke:#d35400,color:white,stroke-width:1px
+    classDef implementation fill:#f1c40f,stroke:#f39c12,color:#34495e,stroke-width:1px
+    classDef data fill:#ecf0f1,stroke:#bdc3c7,color:#2c3e50,stroke-width:1px
+    classDef subgraph fill:transparent,stroke:#bdc3c7,color:#7f8c8d,stroke-width:1px,stroke-dasharray: 5 5
+
+    %% クラス適用
+    class A,mainActivity;
+    class B mainActivity;
+    class C navigation;
+    class D1,D2,D3 screen;
+    class E1,E2,E3 viewModel;
+    class F repository;
+    class G implementation;
+    class H1,H2 data;
 ```
 
 **図の説明:**
