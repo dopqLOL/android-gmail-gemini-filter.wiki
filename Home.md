@@ -51,18 +51,15 @@ graph TD
     G --> H2[MailDetail データ];
 
     subgraph UI層 (画面と操作)
-        direction LR
         B; C;
         D1; D2; D3;
     end
 
     subgraph ViewModel層 (画面の裏方処理)
-        direction LR
         E1; E2; E3;
     end
 
     subgraph データ層 (情報の管理と提供)
-        direction LR
         F; G; H1; H2;
     end
 
