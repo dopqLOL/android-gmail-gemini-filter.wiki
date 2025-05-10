@@ -51,16 +51,24 @@ graph TD
     G --> H2[MailDetail データ];
 
     subgraph UI層 (画面と操作)
-        B; C;
-        D1; D2; D3;
+        B
+        C
+        D1
+        D2
+        D3
     end
 
     subgraph ViewModel層 (画面の裏方処理)
-        E1; E2; E3;
+        E1
+        E2
+        E3
     end
 
     subgraph データ層 (情報の管理と提供)
-        F; G; H1; H2;
+        F
+        G
+        H1
+        H2
     end
 
     style B fill:#f9f,stroke:#333,stroke-width:2px;
