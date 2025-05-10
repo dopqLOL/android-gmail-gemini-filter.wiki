@@ -30,7 +30,7 @@
 
 このアプリがどのような部品から成り立っていて、それらがどのように連携しているかを大まかに示した図です。
 
-
+```mermaid
 graph TD
     A[ユーザー操作] --> B(MainActivity);
     B --> C{AppNavigation};
@@ -73,7 +73,7 @@ graph TD
     style E3 fill:#lightblue,stroke:#333;
     style F fill:#orange,stroke:#333,stroke-width:2px;
     style G fill:#yellow,stroke:#333;
-
+```
 
 **図の説明:**
 
