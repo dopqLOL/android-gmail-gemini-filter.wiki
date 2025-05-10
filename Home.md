@@ -30,7 +30,6 @@
 
 このアプリがどのような部品から成り立っていて、それらがどのように連携しているかを大まかに示した図です。
 
-```mermaid
 flowchart TD
     %% ダークモードベースのスクリーンショットに合わせたデザイン
     
@@ -82,7 +81,6 @@ flowchart TD
     style MOCK fill:#facc15,stroke:#eab308,color:#1e293b,stroke-width:1px
     style ITEM fill:#fde047,stroke:#facc15,color:#1e293b,stroke-width:1px %% ITEMのfillを修正
     style MAIL_DETAIL fill:#fde047,stroke:#facc15,color:#1e293b,stroke-width:1px %% MAIL_DETAILのスタイルを追加
-```
 
 **図の説明:**
 
