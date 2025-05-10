@@ -31,65 +31,57 @@
 このアプリがどのような部品から成り立っていて、それらがどのように連携しているかを大まかに示した図です。
 
 ```mermaid
-graph TD
-    A["ユーザー操作"] --> B(MainActivity)
-    B --> C{AppNavigation}
-    C --> D1[LoginScreen]
-    C --> D2[MailListScreen]
-    C --> D3[MailDetailScreen]
-
-    D1 --> E1(LoginViewModel)
-    D2 --> E2(MailListViewModel)
-    D3 --> E3(MailDetailViewModel)
-
-    E1 --> F{MailRepository}
-    E2 --> F
-    E3 --> F
-
-    F --> G[MockMailRepositoryImpl]
-    G --> H1["MailItem データ"]
-    G --> H2["MailDetail データ"]
-
-    subgraph "UI層 (画面と操作)"
-        B
-        C
-        D1
-        D2
-        D3
+flowchart TD
+    %% ダークモードベースのスクリーンショットに合わせたデザイン
+    
+    USER(["ユーザー操作"]) --> MAIN["MainActivity"]
+    
+    %% UI層の定義と内部の接続
+    subgraph ui ["UI層 (画面と操作)"]
+        MAIN --> NAV["AppNavigation"]
+        NAV --> LOGIN["LoginScreen"]
+        NAV --> LIST["MailListScreen"] 
+        NAV --> DETAIL["MailDetailScreen"]
     end
-
-    subgraph "ViewModel層 (画面の裏方処理)"
-        E1
-        E2
-        E3
+    
+    %% UI層からViewModel層への接続
+    LOGIN --> LOGIN_VM["LoginViewModel"]
+    LIST --> LIST_VM["MailListViewModel"]
+    DETAIL --> DETAIL_VM["MailDetailViewModel"]
+    
+    %% ViewModel層の定義
+    subgraph vm ["ViewModel層 (画面の裏方処理)"]
+        LOGIN_VM
+        LIST_VM
+        DETAIL_VM
     end
-
-    subgraph "データ層 (情報の管理と提供)"
-        F
-        G
-        H1
-        H2
+    
+    %% ViewModel層からデータ層への接続
+    LOGIN_VM --> REPO["MailRepository"]
+    LIST_VM --> REPO
+    DETAIL_VM --> REPO
+    
+    %% データ層の定義と内部の接続
+    subgraph data ["データ層 (情報の管理と提供)"]
+        REPO --> MOCK["MockMailRepositoryImpl"]
+        MOCK --> ITEM["MailItem データ"]
+        MOCK --> MAIL_DETAIL["MailDetail データ"]
     end
-
-    %% スタイル定義
-    classDef mainActivity fill:#2c3e50,stroke:#34495e,color:#ecf0f1,stroke-width:1px
-    classDef navigation fill:#3498db,stroke:#2980b9,color:white,stroke-width:1px
-    classDef screen fill:#95a5a6,stroke:#7f8c8d,color:#2c3e50,stroke-width:1px
-    classDef viewModel fill:#1abc9c,stroke:#16a085,color:white,stroke-width:1px
-    classDef repository fill:#e67e22,stroke:#d35400,color:white,stroke-width:1px
-    classDef implementation fill:#f1c40f,stroke:#f39c12,color:#34495e,stroke-width:1px
-    classDef data fill:#ecf0f1,stroke:#bdc3c7,color:#2c3e50,stroke-width:1px
-    classDef subgraph fill:transparent,stroke:#bdc3c7,color:#7f8c8d,stroke-width:1px,stroke-dasharray: 5 5
-
-    %% クラス適用
-    class A,mainActivity;
-    class B mainActivity;
-    class C navigation;
-    class D1,D2,D3 screen;
-    class E1,E2,E3 viewModel;
-    class F repository;
-    class G implementation;
-    class H1,H2 data;
+    
+    %% ノードスタイル
+    style USER fill:#1e293b,stroke:#334155,color:white,stroke-width:1px
+    style MAIN fill:#1e293b,stroke:#334155,color:white,stroke-width:1px
+    style NAV fill:#0ea5e9,stroke:#0284c7,color:white,stroke-width:1px
+    style LOGIN fill:#94a3b8,stroke:#64748b,color:#1e293b,stroke-width:1px
+    style LIST fill:#94a3b8,stroke:#64748b,color:#1e293b,stroke-width:1px
+    style DETAIL fill:#94a3b8,stroke:#64748b,color:#1e293b,stroke-width:1px
+    style LOGIN_VM fill:#10b981,stroke:#059669,color:white,stroke-width:1px
+    style LIST_VM fill:#10b981,stroke:#059669,color:white,stroke-width:1px
+    style DETAIL_VM fill:#10b981,stroke:#059669,color:white,stroke-width:1px
+    style REPO fill:#f97316,stroke:#ea580c,color:white,stroke-width:1px
+    style MOCK fill:#facc15,stroke:#eab308,color:#1e293b,stroke-width:1px
+    style ITEM fill:#fde047,stroke:#facc15,color:#1e293b,stroke-width:1px %% ITEMのfillを修正
+    style MAIL_DETAIL fill:#fde047,stroke:#facc15,color:#1e293b,stroke-width:1px %% MAIL_DETAILのスタイルを追加
 ```
 
 **図の説明:**
